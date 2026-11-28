@@ -679,6 +679,40 @@ footer {
         animation-iteration-count: 1 !important;
     }
 }
+/* NAVBAR FIX */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 24px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(16px, 2.5vw, 32px);
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 16px;
+    }
+}
 '''
 
 path = "/mnt/data/ace_portfolio_style.css"
