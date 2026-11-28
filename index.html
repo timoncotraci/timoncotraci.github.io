@@ -81,10 +81,16 @@ html = """<!DOCTYPE html>
                             <span>CapCut</span>
                         </div>
                     </div>
-                    <video controls preload="metadata" playsinline>
-                        <source src="assets/videos/DAILY_BREW_Promo_Reel_Final.mp4" type="video/mp4">
-                        Your browser does not support HTML video.
-                    </video>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/xOojrmgjLZk"
+                            title="DAILY BREW — Product Promo Reel"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
                 </article>
 
                 <article class="project-card">
@@ -101,10 +107,16 @@ html = """<!DOCTYPE html>
                             <span>CapCut</span>
                         </div>
                     </div>
-                    <video controls preload="metadata" playsinline>
-                        <source src="assets/videos/keep_going_Reel_Final.mp4" type="video/mp4">
-                        Your browser does not support HTML video.
-                    </video>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/UQ6PmVmGstg"
+                            title="Keep Going — Motivational Reel"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
                 </article>
 
                 <article class="project-card">
@@ -121,10 +133,16 @@ html = """<!DOCTYPE html>
                             <span>CapCut</span>
                         </div>
                     </div>
-                    <video controls preload="metadata" playsinline>
-                        <source src="assets/videos/Product_Ad_Final.mp4" type="video/mp4">
-                        Your browser does not support HTML video.
-                    </video>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/U4AC2kT1jvs"
+                            title="Product Ad — Video Advertisement"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
                 </article>
             </div>
         </section>
@@ -250,7 +268,9 @@ html = """<!DOCTYPE html>
 </body>
 </html>
 """
+
 path = "/mnt/data/ace_portfolio_index.html"
 with open(path, "w", encoding="utf-8") as f:
     f.write(html)
-print(path)
+
+print(f"Created: {path}")
