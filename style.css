@@ -1,7 +1,7 @@
 css = r'''/* =================================
    ACE. — PORTFOLIO STYLESHEET
-   Video Editing + Graphic Design
-================================= */
+   Responsive: Desktop, Tablet, Mobile
+   ================================= */
 
 /* RESET */
 * {
@@ -20,6 +20,7 @@ body {
     background: #f5f2ed;
     color: #171717;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
@@ -28,12 +29,17 @@ a {
 }
 
 img,
-video {
+video,
+iframe {
     max-width: 100%;
 }
 
+img {
+    height: auto;
+}
+
 section {
-    padding: 120px 8%;
+    padding: clamp(75px, 9vw, 120px) 8%;
     scroll-margin-top: 90px;
 }
 
@@ -51,27 +57,32 @@ section {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 22px 8%;
+    min-height: 76px;
+    padding: 18px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-    background: rgba(245, 242, 237, 0.93);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(245, 242, 237, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 1000;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.06);
 }
 
 .logo {
-    font-size: 20px;
+    flex-shrink: 0;
+    font-size: 22px;
     font-weight: 900;
-    letter-spacing: -1px;
+    letter-spacing: -1.2px;
 }
 
 .navbar nav {
     display: flex;
     align-items: center;
-    gap: 32px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(14px, 2.5vw, 32px);
 }
 
 .navbar nav a {
@@ -87,19 +98,44 @@ section {
 
 /* HERO */
 .hero {
-    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-top: 150px;
+    padding-top: 145px;
+    padding-bottom: 90px;
+    overflow: hidden;
+}
+
+/* Oversized typographic detail: fills the right-side space without an image */
+.hero::after {
+    content: "ACE.";
+    position: absolute;
+    z-index: -1;
+    right: 5%;
+    top: 48%;
+    transform: translateY(-50%);
+    font-size: clamp(190px, 29vw, 460px);
+    line-height: 0.8;
+    font-weight: 900;
+    letter-spacing: -0.11em;
+    color: rgba(23, 23, 23, 0.045);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
 }
 
 .hero-content {
-    max-width: 950px;
+    width: min(100%, 950px);
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1 {
-    font-size: clamp(64px, 11vw, 150px);
-    line-height: 0.85;
+    max-width: 950px;
+    font-size: clamp(64px, 10.5vw, 150px);
+    line-height: 0.86;
     letter-spacing: -0.075em;
     font-weight: 900;
     margin-bottom: 42px;
@@ -107,7 +143,7 @@ section {
 
 .hero-description {
     max-width: 580px;
-    font-size: clamp(17px, 2vw, 20px);
+    font-size: clamp(16px, 1.5vw, 20px);
     margin-bottom: 30px;
 }
 
@@ -203,6 +239,7 @@ section {
 
 .project-info {
     max-width: 700px;
+    min-width: 0;
 }
 
 .project-number {
@@ -228,14 +265,25 @@ section {
     margin-bottom: 24px;
 }
 
-.project-card video {
-    display: block;
+.video-container {
+    position: relative;
     width: 100%;
-    max-height: 620px;
+    max-width: 390px;
+    justify-self: end;
     aspect-ratio: 9 / 16;
-    object-fit: contain;
+    overflow: hidden;
     background: #090909;
     border: 1px solid #444;
+    border-radius: 10px;
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .tech-tags {
@@ -297,7 +345,7 @@ section {
     transform: scale(1.015);
 }
 
-/* Digital illustrations: use a two-column gallery */
+/* Digital illustrations: two-column gallery */
 .creative-category:nth-child(2) .creative-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -385,14 +433,21 @@ footer {
     font-size: 13px;
 }
 
-/* TABLET */
-@media (max-width: 900px) {
+/* LARGE TABLETS / SMALL LAPTOPS */
+@media (max-width: 1100px) {
     section {
-        padding: 100px 6%;
+        padding-left: 6%;
+        padding-right: 6%;
     }
 
     .navbar {
-        padding-inline: 6%;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero::after {
+        right: 2%;
+        font-size: clamp(180px, 27vw, 330px);
     }
 
     .project-card {
@@ -409,67 +464,122 @@ footer {
     }
 }
 
+/* TABLETS */
+@media (max-width: 800px) {
+    .hero {
+        min-height: 90svh;
+    }
+
+    .hero::after {
+        top: 55%;
+        right: -3%;
+        font-size: clamp(170px, 30vw, 260px);
+    }
+
+    .project-card {
+        grid-template-columns: minmax(0, 1fr) minmax(210px, 0.7fr);
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
 /* MOBILE */
-@media (max-width: 700px) {
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 105px;
+    }
+
     section {
-        padding: 85px 6%;
+        padding: 78px 6%;
+        scroll-margin-top: 105px;
     }
 
     .navbar {
-        padding: 17px 6%;
-        gap: 12px;
+        min-height: 68px;
+        padding: 12px 6%;
+        gap: 10px;
+        align-items: center;
     }
 
     .logo {
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .navbar nav {
-        gap: 12px;
+        gap: 8px 13px;
     }
 
     .navbar nav a {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .hero {
-        min-height: 90vh;
+        min-height: 88svh;
         padding-top: 125px;
+        padding-bottom: 65px;
+    }
+
+    .hero::after {
+        top: 26%;
+        right: -5%;
+        transform: none;
+        font-size: clamp(125px, 35vw, 205px);
+        color: rgba(23, 23, 23, 0.04);
+    }
+
+    .hero .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 22px;
     }
 
     .hero h1 {
-        font-size: clamp(55px, 14vw, 78px);
+        font-size: clamp(48px, 13.5vw, 76px);
         letter-spacing: -0.07em;
-        margin-bottom: 30px;
+        line-height: 0.9;
+        margin-bottom: 28px;
     }
 
     .hero-description {
         font-size: 16px;
+        margin-bottom: 22px;
     }
 
     .hero-services {
         font-size: 10px;
         line-height: 1.8;
-        letter-spacing: 1.3px;
+        letter-spacing: 1.2px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .button {
+        padding: 12px 17px;
+        font-size: 13px;
     }
 
     .work h2,
     .creative h2,
     .about h2,
     .contact h2 {
-        font-size: clamp(44px, 12vw, 60px);
-        margin-bottom: 38px;
+        font-size: clamp(42px, 11vw, 58px);
+        margin-bottom: 36px;
     }
 
     .creative-intro {
         font-size: 16px;
-        margin-bottom: 48px;
+        margin-bottom: 45px;
     }
 
     .project-card {
         grid-template-columns: 1fr;
         gap: 22px;
-        padding: 20px;
+        padding: 18px;
     }
 
     .project-card h3 {
@@ -480,19 +590,23 @@ footer {
         font-size: 15px;
     }
 
-    .project-card video {
-        width: min(100%, 390px);
-        max-height: 600px;
-        margin-inline: auto;
+    .video-container {
+        width: min(100%, 340px);
+        justify-self: center;
     }
 
     .creative-category {
         margin-bottom: 65px;
     }
 
+    .creative-category h3 {
+        font-size: 36px;
+    }
+
     .creative-grid,
     .creative-category:nth-child(2) .creative-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .creative-grid img,
@@ -500,11 +614,6 @@ footer {
         height: auto;
         max-height: 620px;
         object-fit: contain;
-    }
-
-    .about {
-        grid-template-columns: 1fr;
-        gap: 10px;
     }
 
     .about-content {
@@ -519,12 +628,46 @@ footer {
         font-size: 16px;
     }
 
+    .contact-email {
+        font-size: clamp(21px, 6vw, 32px);
+    }
+
     .social-links {
         gap: 18px;
     }
 
     footer {
-        padding: 25px 6%;
+        padding: 24px 6%;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .navbar nav {
+        max-width: 245px;
+        justify-content: flex-end;
+        gap: 6px 10px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .button {
+        text-align: center;
     }
 }
 
@@ -542,24 +685,10 @@ footer {
         animation-iteration-count: 1 !important;
     }
 }
-.video-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    overflow: hidden;
-    background: #171717;
-    border-radius: 12px;
-}
-
-.video-container iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
 '''
+
 path = "/mnt/data/ace_portfolio_style.css"
 with open(path, "w", encoding="utf-8") as f:
     f.write(css)
-print(f"Created {path}")
+
+print(f"Created responsive stylesheet: {path}")
