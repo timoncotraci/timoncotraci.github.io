@@ -56,13 +56,13 @@ section {
     position: fixed;
     top: 0;
     left: 0;
-    width: 70%;
+    width: 100%;
     min-height: 76px;
-    padding: 18px 8%;
+    padding: 18px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 24px;
+    gap: 30px;
     background: rgba(245, 242, 237, 0.96);
     backdrop-filter: blur(12px);
     z-index: 1000;
@@ -76,20 +76,33 @@ section {
 }
 
 .navbar nav {
-    flex: 1 1 auto;
+    flex: 1;
     min-width: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+    flex-wrap: nowrap;
+    gap: clamp(18px, 2.5w, 35px);
 }
 
 .navbar nav a {
     display: inline-block;
+   flex-shrink: 0;
     white-space: nowrap;
     font-size: 14px;
     font-weight: 600;
+}
+
+/* DESKTOP NAVIGATION */
+@media (min-width: 769px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .navbar nav {
+        gap: clamp(16px, 2vw, 30px);
+    }
 }
 
 /* HERO */
