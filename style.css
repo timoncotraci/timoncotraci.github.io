@@ -69,23 +69,25 @@ section {
 }
 
 .logo {
-    flex-shrink: 0;
+    flex: 0 0 auto;
     font-size: 22px;
     font-weight: 900;
     letter-spacing: -1px;
 }
 
 .navbar nav {
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 12px 28px;
+    gap: 12px 24px;
 }
 
 .navbar nav a {
-   display: inline-block; 
-   white-space: nowrap;
+    display: inline-block;
+    white-space: nowrap;
     font-size: 14px;
     font-weight: 600;
 }
@@ -665,6 +667,27 @@ footer {
     }
 }
 
+/* NAVIGATION SAFETY: keep every link inside the viewport */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 6%;
+        gap: 10px;
+    }
+
+    .navbar nav {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+}
+
 /* REDUCED MOTION ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -679,44 +702,10 @@ footer {
         animation-iteration-count: 1 !important;
     }
 }
-/* NAVBAR FIX */
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    box-sizing: border-box;
-    gap: 24px;
-}
-
-.navbar nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: clamp(16px, 2.5vw, 32px);
-    flex-wrap: wrap;
-}
-
-.navbar nav a {
-    white-space: nowrap;
-}
-
-@media (max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 16px;
-    }
-
-    .navbar nav {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 16px;
-    }
-}
 '''
 
-path = "/mnt/data/ace_portfolio_style.css"
+path = "/mnt/data/ace_portfolio_style_revised.css"
 with open(path, "w", encoding="utf-8") as f:
     f.write(css)
 
-print(f"Created responsive stylesheet: {path}")
+print(f"Created revised stylesheet: {path}")
