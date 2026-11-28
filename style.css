@@ -63,18 +63,16 @@ section {
     justify-content: space-between;
     align-items: center;
     gap: 24px;
-    background: rgba(245, 242, 237, 0.94);
+    background: rgba(245, 242, 237, 0.96);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     z-index: 1000;
-    border-bottom: 1px solid rgba(23, 23, 23, 0.06);
 }
 
 .logo {
     flex-shrink: 0;
     font-size: 22px;
     font-weight: 900;
-    letter-spacing: -1.2px;
+    letter-spacing: -1px;
 }
 
 .navbar nav {
@@ -82,18 +80,14 @@ section {
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: clamp(14px, 2.5vw, 32px);
+    gap: 12px 28px;
 }
 
 .navbar nav a {
+   display: inline-block; 
+   white-space: nowrap;
     font-size: 14px;
     font-weight: 600;
-    transition: opacity 0.2s ease;
-}
-
-.navbar nav a:hover,
-.social-links a:hover {
-    opacity: 0.6;
 }
 
 /* HERO */
